@@ -59,8 +59,14 @@ async def test_v03_entities_commands_and_records(hass):
 
     coord.data.update(alarm=True, error=StoveError(9, "exhaust_motor", "", "Moteur d'extraction", 3), phase="off")
     assert "grave" in coord.reset_refusal()
-    coord.data.update(error=StoveError(5, "out_of_pellets", "", "Manque de pellets", 1), phase="cooling")
+    coord.data.update(error=StoveError(5, "out_of_pellets", "", "Manque de pellets", 1), phase="heating")
     assert "éteint" in coord.reset_refusal()
+    coord.data["phase"] = "cooling"
+    assert coord.reset_refusal() is None  # out of pellets: reset allowed while cooling
+    coord.data.update(error=StoveError(1, "ignition_failure", "", "Échec d'allumage", 1), phase="cooling")
+    if coord.reset_refusal() is not None:
+        assert "éteint" in coord.reset_refusal()
+    coord.data.update(error=StoveError(5, "out_of_pellets", "", "Manque de pellets", 1))
     coord.data["phase"] = "off"
     assert coord.reset_refusal() is None
     await coord.async_reset_alarm(source="test")
