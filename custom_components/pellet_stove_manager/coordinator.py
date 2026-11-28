@@ -274,7 +274,11 @@ class StoveCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         adv = advice_for(d["error"].code)
         if not adv.resettable:
             return "alarme grave : intervention sur place ou technicien, pas d'acquittement à distance"
-        if d.get("phase") in BURNING_STATES or d.get("phase") == "cooling":
+        if d.get("phase") in BURNING_STATES:
+            return "attendre que le poêle soit éteint (refroidissement terminé)"
+        # Out of pellets (code 5): the stove accepts the reset while it cools down (done from the
+        # manufacturer app on 26/11/2026), so the hopper can be refilled and the stove restarted at once.
+        if d.get("phase") == "cooling" and d["error"].code != 5:
             return "attendre que le poêle soit éteint (refroidissement terminé)"
         return None
 
