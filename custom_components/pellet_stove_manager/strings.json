@@ -23,14 +23,33 @@
           "host": "Serial bridge address",
           "port": "Port"
         }
+      },
+      "reconfigure": {
+        "title": "Stove link",
+        "description": "Choose how Home Assistant reaches the stove. Entities, history and pellet records are kept.",
+        "data": {
+          "mode": "Link"
+        }
+      },
+      "reconfigure_link": {
+        "title": "Stove link",
+        "description": "The stove status is read once before the change is saved; if it does not answer, nothing changes. For the relay, leave the code empty to keep the stored one.",
+        "data": {
+          "device_code": "Device code (WiFi module box, as in myDPRemote)",
+          "host": "Serial bridge address",
+          "port": "Port"
+        }
       }
     },
     "error": {
       "cannot_connect": "No reply from the stove",
-      "mirror_not_found": "No homeyHASS stove entities with this prefix"
+      "mirror_not_found": "No homeyHASS stove entities with this prefix",
+      "code_required": "Device code required",
+      "host_required": "Address required"
     },
     "abort": {
-      "already_configured": "This stove is already configured"
+      "already_configured": "This stove is already configured",
+      "reconfigure_successful": "Stove link updated"
     }
   },
   "options": {
@@ -174,6 +193,14 @@
     "number": {
       "power": {
         "name": "Power"
+      }
+    }
+  },
+  "selector": {
+    "link_mode": {
+      "options": {
+        "local": "Local serial bridge",
+        "cloud": "Duepi cloud relay"
       }
     }
   }

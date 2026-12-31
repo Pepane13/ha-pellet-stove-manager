@@ -3,7 +3,7 @@
 Port of the Homey app **Pellet Stove Manager** (`com.pepane13.pelletstove` 0.9.4) to Home Assistant,
 for pellet stoves driven by a **Duepi EVO** board (Interstoves and other brands using myDPRemote).
 
-## Status: 0.3.4 (pellets, cleaning, maintenance, alarms; hour counters checked)
+## Status: 0.4.0 (pellets, cleaning, maintenance, alarms; switch between cloud and local link)
 
 The external thermostat (Netatmo) drives the stove; the direct link brings the technical data, the
 burn time, the alarms, the alarm reset and the power level.
@@ -51,20 +51,30 @@ The device code is a credential: it is stored in the config entry only and never
 HACS → Integrations → ⋮ → Custom repositories → `https://github.com/Pepane13/ha-pellet-stove-manager`
 (category Integration), install, restart Home Assistant, then add **Pellet Stove Manager**.
 
+## Switching between the cloud relay and a local bridge
+
+Settings → Devices & services → Pellet Stove Manager → ⋮ → **Reconfigure**. The new link is tested with
+one status read before it is saved; if the stove does not answer, the entry is left as it was. Entities,
+history and pellet records are kept, and the device code stays stored so the relay can be selected again.
+
+The local bridge is a TCP to serial bridge (ESP-Link, ESPHome stream server) on the 4-pin service connector
+of the board, 115200 baud 8N1, TTL 5 V: a 3.3 V module needs a level shifter. It takes the place of the
+manufacturer's WiFi module.
+
 ## Development
 
 ```bash
 pip install pytest cryptography
-pytest -q -p no:homeassistant --ignore tests/test_commands_ha.py   # driver + consumables
+pytest -q -p no:homeassistant --ignore tests/test_commands_ha.py --ignore tests/test_persistence_ha.py --ignore tests/test_reconfigure_ha.py   # driver + consumables
 # Home Assistant entity tests (simulator)
 pip install pytest-homeassistant-custom-component
-pytest -q -o asyncio_mode=auto tests/test_commands_ha.py
+pytest -q -o asyncio_mode=auto tests/test_*_ha.py
 ```
 
 ## Roadmap
 
-0.4 temperature sensors, Météo-France forecast, house learning and
-start-time anticipation · 0.5 regulation (Netatmo compensated / direct).
+0.5 temperature sensors, Météo-France forecast, house learning and
+start-time anticipation · 0.6 regulation (Netatmo compensated / direct).
 
 ## Credits
 
