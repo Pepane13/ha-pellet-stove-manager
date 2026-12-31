@@ -23,14 +23,33 @@
           "host": "Adresse du pont série",
           "port": "Port"
         }
+      },
+      "reconfigure": {
+        "title": "Liaison du poêle",
+        "description": "Choisir comment Home Assistant joint le poêle. Les entités, l'historique et le suivi des granulés sont conservés.",
+        "data": {
+          "mode": "Liaison"
+        }
+      },
+      "reconfigure_link": {
+        "title": "Liaison du poêle",
+        "description": "L'état du poêle est lu une fois avant l'enregistrement ; sans réponse, rien ne change. Pour le relais, laisser le code vide pour garder celui déjà enregistré.",
+        "data": {
+          "device_code": "Code de l'appareil (boîte du module Wi-Fi, comme myDPRemote)",
+          "host": "Adresse du pont série",
+          "port": "Port"
+        }
       }
     },
     "error": {
       "cannot_connect": "Pas de réponse du poêle",
-      "mirror_not_found": "Entités homeyHASS du poêle introuvables avec ce préfixe"
+      "mirror_not_found": "Entités homeyHASS du poêle introuvables avec ce préfixe",
+      "code_required": "Code de l'appareil requis",
+      "host_required": "Adresse requise"
     },
     "abort": {
-      "already_configured": "Ce poêle est déjà configuré"
+      "already_configured": "Ce poêle est déjà configuré",
+      "reconfigure_successful": "Liaison du poêle mise à jour"
     }
   },
   "options": {
@@ -174,6 +193,14 @@
     "number": {
       "power": {
         "name": "Puissance"
+      }
+    }
+  },
+  "selector": {
+    "link_mode": {
+      "options": {
+        "local": "Pont série local",
+        "cloud": "Relais cloud Duepi"
       }
     }
   }
