@@ -3,7 +3,7 @@
 Port of the Homey app **Pellet Stove Manager** (`com.pepane13.pelletstove` 0.9.4) to Home Assistant,
 for pellet stoves driven by a **Duepi EVO** board (Interstoves and other brands using myDPRemote).
 
-## Status: 0.4.0 (pellets, cleaning, maintenance, alarms; switch between cloud and local link)
+## Status: 0.4.1 (pellets, cleaning, maintenance, alarms; switch between cloud and local link)
 
 The external thermostat (Netatmo) drives the stove; the direct link brings the technical data, the
 burn time, the alarms, the alarm reset and the power level.
@@ -34,7 +34,7 @@ burn time, the alarms, the alarm reset and the power level.
   « Acquitter » actions; held while the house is closed (except severity 3 alarms).
 - Buttons: tank refilled, cleaning done, maintenance done, reset alarm. Number: power (sent only
   while the stove burns: on a stove that is off, `F00n0` would start it). Switch **Commands allowed**
-  guards the power command (off by default).
+  guards the power command (off by default); resetting an alarm by hand stays possible when it is off.
 - Actions: `refilled`, `set_pellet_level`, `cleaned`, `serviced`, `add_burn`, `import_homey`
   (takes over the state learnt by the Homey app, script `tools/export_homey_state.homeyscript.js`).
 - Events `pellet_stove_manager_event`: `stove_status_changed`, `stove_alarm_raised` /
@@ -59,7 +59,11 @@ history and pellet records are kept, and the device code stays stored so the rel
 
 The local bridge is a TCP to serial bridge (ESP-Link, ESPHome stream server) on the 4-pin service connector
 of the board, 115200 baud 8N1, TTL 5 V: a 3.3 V module needs a level shifter. It takes the place of the
-manufacturer's WiFi module.
+manufacturer's WiFi module. Two precautions:
+
+- the bridge has no password and accepts the ignition command from any client: restrict who can reach it;
+- keep Home Assistant as its only client: the bridge repeats every reply to all clients, and the extra
+  frames make every snapshot fail. With ESP-Link, turn the debug log off, or it is sent to the stove.
 
 ## Development
 

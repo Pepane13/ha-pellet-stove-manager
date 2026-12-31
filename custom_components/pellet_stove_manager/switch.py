@@ -1,4 +1,4 @@
-"""« Commands allowed » switch: master guard for every write sent to the stove."""
+"""« Commands allowed » switch: guards the power command (a manual alarm reset is not guarded)."""
 
 from __future__ import annotations
 

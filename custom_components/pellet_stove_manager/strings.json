@@ -17,7 +17,7 @@
       },
       "connection": {
         "title": "Stove connection",
-        "description": "Reads the stove. Commands stay disabled until the « Commands allowed » switch is turned on.",
+        "description": "Reads the stove. The power command stays disabled until the « Commands allowed » switch is turned on. An alarm can still be reset by hand (button or notification).",
         "data": {
           "device_code": "Device code (WiFi module box, as in myDPRemote)",
           "host": "Serial bridge address",
