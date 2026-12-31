@@ -17,7 +17,7 @@
       },
       "connection": {
         "title": "Connexion au poêle",
-        "description": "Lecture du poêle. Les commandes restent bloquées tant que l'interrupteur « Commandes autorisées » est coupé.",
+        "description": "Lecture du poêle. La commande de puissance reste bloquée tant que l'interrupteur « Commandes autorisées » est coupé. L'acquittement d'une alarme reste possible à la main (bouton ou notification).",
         "data": {
           "device_code": "Code de l'appareil (boîte du module Wi-Fi, comme myDPRemote)",
           "host": "Adresse du pont série",
